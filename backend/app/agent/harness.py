@@ -1,4 +1,4 @@
-"""
+﻿"""
 Agent executor - main agentic loop
 """
 
@@ -14,6 +14,7 @@ from app.agent.llms import (
     AnthropicService,
     BaseLLMService,
     GeminiService,
+    OllamaService,
     OpenAIService,
     StreamChunk,
 )
@@ -147,6 +148,7 @@ class MinecraftSchematicAgent:
             providers["openai"] = OpenAIService
         if settings.anthropic_api_key:
             providers["anthropic"] = AnthropicService
+        providers["ollama"] = OllamaService  # no API key needed, always local
         return providers
 
     def __init__(

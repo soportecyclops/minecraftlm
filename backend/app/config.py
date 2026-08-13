@@ -1,7 +1,6 @@
 """
 Configuration management using pydantic-settings
 """
-
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Model to provider mapping (prefix-based)
@@ -9,6 +8,7 @@ MODEL_PREFIXES = {
     "gpt-": "openai",
     "claude-": "anthropic",
     "gemini/": "gemini",
+    "ollama/": "ollama",
 }
 
 DEFAULT_MODEL = "gemini/gemini-3-pro-preview"
@@ -32,6 +32,9 @@ class Settings(BaseSettings):
     anthropic_api_key: str | None = None
     gemini_api_key: str | None = None
 
+    # Ollama - no API key needed, just the local server URL
+    ollama_base_url: str = "http://localhost:11434/v1"
+
     # Model selection - just set the model, provider is inferred
     llm_model: str = DEFAULT_MODEL
 
@@ -40,7 +43,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     model_config = SettingsConfigDict(
-        env_file=".env", env_file_encoding="utf-8", case_sensitive=False
+        env_file=".env", env_file_encoding="utf-8-sig", case_sensitive=False
     )
 
     def get_provider(self) -> str:
